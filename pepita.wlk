@@ -1,11 +1,15 @@
-object pepita {
+ object pepita {
  var energia = 100
 
 
  method volar(distancia) {
+  self.validacionParaVolar(distancia)
    energia = energia - 10 - distancia/10
  }
 
+ method energia(){
+  return energia
+ }
 
  method descansar() {
    energia = energia + 10
@@ -18,6 +22,12 @@ object pepita {
 
  method comer(alimento) {
    energia = energia + alimento.energiaQueAporta()
+ }
+
+ method validacionParaVolar(distancia){
+  if (distancia > self.energia()){
+    self.error("pepita no tiene suficiente energia")
+  }
  }
 
 
@@ -48,18 +58,36 @@ object manzana {
 
 object pepon {
   var energia = 30
+  var ultimaComida = manzana
+
+  method energia(){
+    return energia
+  } 
 
 method volar(kilometros) {
    energia = energia - 20 - 2 * kilometros
  }
 
+  method ultimaComida(){
+    return ultimaComida
+  }
+
   method comer(alimento) {
+   self.validacionParaComer(alimento)
    energia = energia + alimento.energiaQueAporta()/2
+   ultimaComida = alimento 
  }
 
 method cansado(){
    return energia < 34
  }
+
+ method validacionParaComer(alimento) {
+  if(alimento == self.ultimaComida()){
+    self.error("pepon no va a repetir plato duh")
+  }
+ }
+
 }
 
 object rebeca {

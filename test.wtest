@@ -1,0 +1,21 @@
+
+import pepita.*
+
+describe "test de pepita"{
+    test "pepita esta cansada para volar"{
+        pepita.volar(10)
+        assert.equals(89,pepita.energia())
+        assert.throwsException({pepita.volar(1000)})
+        assert.equals(89,pepita.energia())
+    }
+}
+
+describe "test del pepon"{
+    test "pepon es especial para comer"{
+        pepon.comer(alpiste)
+        assert.equals(42.5,pepon.energia())
+        assert.throwsException({pepon.comer(alpiste)})
+        pepon.comer(manzana)
+        assert.throwsException({pepon.comer(manzana)})
+    }
+}
