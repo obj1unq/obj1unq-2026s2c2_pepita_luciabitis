@@ -4,7 +4,11 @@
 
  method volar(distancia) {
   self.validacionParaVolar(distancia)
-   energia = energia - 10 - distancia/10
+  energia = energia - self.energiaAlVolar(distancia)
+ }
+
+ method energiaAlVolar(distancia){
+   return 10 + distancia/10
  }
 
  method energia(){
@@ -25,7 +29,7 @@
  }
 
  method validacionParaVolar(distancia){
-  if (distancia > self.energia()){
+  if (self.energiaAlVolar(distancia) > self.energia()){
     self.error("pepita no tiene suficiente energia")
   }
  }

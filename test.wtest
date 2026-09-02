@@ -8,6 +8,27 @@ describe "test de pepita"{
         assert.throwsException({pepita.volar(1000)})
         assert.equals(89,pepita.energia())
     }
+    test "Comportamiento básico de Pepita " {
+      pepita.volar(200)
+      assert.equals(70,pepita.energia())
+      assert.notThat(pepita.cansada())
+      pepita.volar(350)
+      assert.equals(25,pepita.energia())
+      assert.that(pepita.cansada())
+      pepita.descansar()
+      assert.equals(35,pepita.energia())
+      assert.notThat(pepita.cansada())
+    }
+    test "Alimentar a pepita"{
+      pepita.volar(900)
+      assert.equals(0,pepita.energia())
+      assert.that(pepita.cansada())
+      pepita.comer(alpiste)
+      assert.equals(25,pepita.energia())
+      pepita.comer(alpiste)
+      assert.equals(50,pepita.energia())
+      assert.notThat(pepita.cansada())
+    }
 }
 
 describe "test del pepon"{
@@ -17,5 +38,39 @@ describe "test del pepon"{
         assert.throwsException({pepon.comer(alpiste)})
         pepon.comer(manzana)
         assert.throwsException({pepon.comer(manzana)})
+    }
+    test "pepon" {
+       assert.that(pepon.cansado())
+       pepon.comer(alpiste)
+       assert.equals(40, pepon.energia())
+       assert.notThat(pepon.cansado())
+    }
+    test "pepon vuela" {
+      pepon.volar(3)
+      assert.that(pepon.cansado())
+    }
+}
+
+describe "test de rebeca"{
+    test "rebeca pepon" {
+      rebeca.ave(pepon)
+      rebeca.alimentar(alpiste)
+      assert.equals(42.5, pepon.energia())
+    }
+    test "rebeca pepita" {
+      rebeca.ave(pepita)
+      rebeca.alimentar(alpiste)
+      assert.equals(125, pepita.energia())
+    }
+    test "cenas" {
+      rebeca.ave(pepita)
+      rebeca.alimentar(alpiste)
+      rebeca.alimentar(alpiste)
+      assert.equals(2, rebeca.cenas())
+      rebeca.ave(pepon)
+      rebeca.alimentar(alpiste)
+      assert.equals(1, rebeca.cenas())
+      rebeca.ave(pepita)
+      assert.equals(0, rebeca.cenas())
     }
 }
